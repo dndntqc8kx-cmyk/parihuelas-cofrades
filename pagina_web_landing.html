@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Landing Page — Tu Producto</title>
+  <meta name="description" content="Página de aterrizaje de ejemplo, responsive, con secciones: hero, características, precios y contacto." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg), #081123);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+    header{backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));position:sticky;top:0;z-index:60;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* NAV */
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#04202a;font-weight:800}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    .btn{padding:8px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04202a;font-weight:700}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:56px 0}
+    .hero h1{font-size:38px;line-height:1.02;margin:0}
+    .lead{color:var(--muted);margin-top:12px;font-size:16px}
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* FEATURES */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:42px 0}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--glass),transparent);border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin:0 0 8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* PRICING */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0}
+    .price-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* FOOTER */
+    footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .pricing{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .features{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      nav ul{display:none}
+      .hero h1{font-size:28px}
+      .container{padding:18px}
+    }
+
+    /* Small niceties */
+    .kicker{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted);margin-bottom:14px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea,button{font-family:inherit}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYn" alt="Logo Parihuelas Cofrades" style="object-fit:cover; width:120px; height:auto; border-radius:0;" />
+        <div>
+          <div>TuProducto</div>
+          <div class="small">Soluciones web modernas</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#features">Características</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn" href="#info">Información</a>
+        <a class="btn" href="#sugerencias">Sugerencias</a>
+      </div>
+      <div><a class="btn" href="#contacto">Comenzar</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Lanzamiento 2025</span>
+        <h1>Construye experiencias digitales rápidas y bonitas.</h1>
+        <p class="lead">Plantilla de página web responsive, optimizada para conversión. Incluye hero, características, tablas de precios y un formulario de contacto con validación básica.</p>
+
+        <div style="margin-top:20px;display:flex;gap:12px">
+          <a class="btn" href="#precios">Ver planes</a>
+          <a class="small" href="#features">Descubre las características →</a>
+        </div>
+
+        <div class="features" id="features" style="margin-top:28px">
+          <div class="feature">
+            <h3>Rápido</h3>
+            <p class="muted">Cargas optimizadas y HTML/CSS minimalista para performance.</p>
+          </div>
+          <div class="feature">
+            <h3>Accesible</h3>
+            <p class="muted">Contrastes legibles y navegación mediante teclado.</p>
+          </div>
+          <div class="feature">
+            <h3>Fácil de personalizar</h3>
+            <p class="muted">Estructura clara: modifica colores, tipografías y contenidos en minutos.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>¿Listo para probar?</h3>
+          <p class="small">Rellena tu e‑mail y te enviaremos un enlace de demostración y los archivos para descargar.</p>
+          <form id="leadForm" style="margin-top:12px">
+            <input id="name" placeholder="Nombre completo" required />
+            <div style="height:8px"></div>
+            <input id="email" type="email" placeholder="tucorreo@ejemplo.com" required />
+            <div style="height:12px"></div>
+            <button type="submit" class="btn" style="width:100%">Solicitar demo</button>
+            <p id="formMsg" class="small" style="margin-top:8px"></p>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <section id="precios">
+      <h2 style="margin-bottom:12px">Planes</h2>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Básico</h3>
+          <p class="muted">Ideal para sitios personales</p>
+          <p style="font-size:28px;margin:12px 0">€0 <span class="small">/ mes</span></p>
+          <ul class="small">
+            <li>1 página</li>
+            <li>Soporte por e‑mail</li>
+            <li>Actualizaciones manuales</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Profesional</h3>
+          <p class="muted">Perfecto para startups</p>
+          <p style="font-size:28px;margin:12px 0">€29 <span class="small">/ mes</span></p>
+          <ul class="small">
+            <li>Páginas ilimitadas</li>
+            <li>Backups automáticos</li>
+            <li>Soporte prioritario</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Empresa</h3>
+          <p class="muted">Escala con tu negocio</p>
+          <p style="font-size:28px;margin:12px 0">Contacta</p>
+          <ul class="small">
+            <li>Onboarding dedicado</li>
+            <li>Integraciones avanzadas</li>
+            <li>SLAs personalizados</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" style="margin-top:20px">
+      <h2>Contacto</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="contactForm">
+          <div class="grid-2">
+            <input id="cname" placeholder="Nombre" required />
+            <input id="cemail" type="email" placeholder="Correo" required />
+          </div>
+          <div style="height:10px"></div>
+          <textarea id="cmsg" rows="5" placeholder="¿En qué podemos ayudarte?" required></textarea>
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+            <div class="small">Te responderemos en 1-2 días hábiles.</div>
+            <button type="submit" class="btn">Enviar mensaje</button>
+          </div>
+          <p id="contactMsg" class="small" style="margin-top:8px"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div class="small">© 2025 TuProducto. Todos los derechos reservados.</div>
+      <div class="small">Política de privacidad · Términos</div>
+    </div>
+  </footer>
+
+  <script>
+    // Form handling básico (sin servidor): muestra mensaje y valida e‑mail.
+    document.getElementById('leadForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msgEl = document.getElementById('formMsg');
+      if(!name || !validateEmail(email)){ msgEl.textContent = 'Por favor, introduce nombre y un correo válido.'; return; }
+      msgEl.textContent = '¡Gracias! Hemos enviado un enlace de demo a ' + email + '.';
+      this.reset();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const text = document.getElementById('cmsg').value.trim();
+      const out = document.getElementById('contactMsg');
+      if(!name || !validateEmail(email) || !text){ out.textContent = 'Rellena todos los campos correctamente.'; return; }
+      out.textContent = 'Mensaje enviado. Gracias, ' + name + '. Nos pondremos en contacto.';
+      this.reset();
+    });
+
+    function validateEmail(e){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+    }
+  </script>
+</body>
+</html>
